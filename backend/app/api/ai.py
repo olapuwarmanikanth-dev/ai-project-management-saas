@@ -16,6 +16,7 @@ from app.core.config import get_settings
 from app.core.ratelimit import limiter
 from app.db.base import utcnow
 from app.db.models import ActivityEvent, AIGeneration, Task, User
+from app.services import audit
 
 router = APIRouter(prefix="/api/v1/ai", tags=["ai"])
 
@@ -154,6 +155,15 @@ def confirm(gen_id: int, body: ConfirmIn, member: Writer, db: DbSession) -> list
             )
     g.status, g.decided_at = "confirmed", utcnow()
     g.output = {**g.output, "confirmed_tasks": [d.model_dump() for d in body.tasks]}
+    audit.record(
+        db,
+        org_id=member.org_id,
+        actor_id=member.user_id,
+        action="ai.confirm",
+        entity_type="ai_generation",
+        entity_id=str(g.id),
+        details={"tasks": len(created), "subtasks": sum(len(d.subtasks) for d in body.tasks)},
+    )
     db.commit()
     return task_out(db, created)
 

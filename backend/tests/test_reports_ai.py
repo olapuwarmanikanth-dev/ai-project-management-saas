@@ -207,6 +207,8 @@ def test_breakdown_is_a_draft_until_confirmed(api: Api) -> None:
     with api.db() as db:
         g = db.get(AIGeneration, out["generation_id"])
         assert g is not None and g.status == "confirmed" and g.provider == "mock"
+        ev = db.scalar(select(AuditEvent).where(AuditEvent.action == "ai.confirm"))
+        assert ev is not None and ev.details == {"tasks": 2, "subtasks": 2}
         assert db.get(Project, pid) is not None  # the "delete" line in the brief did nothing
     assert (
         api.post("admin", f"/api/v1/ai/generations/{out['generation_id']}/discard").status_code
