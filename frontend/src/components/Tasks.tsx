@@ -36,7 +36,9 @@ export function Due({ task }: { task: Task }) {
   );
 }
 
-export function TaskTable({ tasks, showProject = false }: { tasks: Task[]; showProject?: boolean }) {
+/** Pass projectNames to add a Project column (cross-project lists). */
+export function TaskTable({ tasks, projectNames }: { tasks: Task[]; projectNames?: Record<number, string> }) {
+  const showProject = projectNames !== undefined;
   return (
     <div className="table-wrap">
       <table className="table">
@@ -76,7 +78,7 @@ export function TaskTable({ tasks, showProject = false }: { tasks: Task[]; showP
               <td>{t.assignee_name ?? <span className="muted">Unassigned</span>}</td>
               {showProject && (
                 <td>
-                  <Link to={`/projects/${t.project_id}`}>Project #{t.project_id}</Link>
+                  <Link to={`/projects/${t.project_id}`}>{projectNames?.[t.project_id] ?? `Project #${t.project_id}`}</Link>
                 </td>
               )}
             </tr>

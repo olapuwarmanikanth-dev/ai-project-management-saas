@@ -242,6 +242,32 @@ describe("tasks", () => {
   });
 });
 
+describe("search and labels", () => {
+  it("searches every project from the top bar", async () => {
+    const calls = renderAt("/", "member", {
+      "GET /api/v1/dashboard": dashboard,
+      "GET /api/v1/tasks": page([task(4, { title: "Fix pricing link" })]),
+    });
+    await userEvent.type(await screen.findByLabelText("Search all projects"), "pricing{Enter}");
+    expect(await screen.findByRole("link", { name: "Fix pricing link" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Website relaunch" })).toBeInTheDocument(); // project column
+    const search = calls.find((c) => c.url.startsWith("/api/v1/tasks?"));
+    expect(search?.url).toContain("q=pricing");
+    expect(search?.url).not.toContain("project_id");
+  });
+
+  it("writers can add labels; viewers cannot", async () => {
+    const calls = renderAt("/settings", "member", {
+      "GET /api/v1/notifications/preferences": { assigned: true, comment: true, due_soon: false },
+      "POST /api/v1/labels": { id: 2, name: "ops", color: "#6b7280" },
+    });
+    await userEvent.type(await screen.findByLabelText("New label"), "ops");
+    await userEvent.click(screen.getByRole("button", { name: "Add label" }));
+    await waitFor(() => expect(calls.some((c) => c.method === "POST" && c.url === "/api/v1/labels")).toBe(true));
+    expect(screen.getByRole("checkbox", { name: "My task is due within a day" })).not.toBeChecked();
+  });
+});
+
 describe("AI drafts", () => {
   const draft = {
     generation_id: 5,

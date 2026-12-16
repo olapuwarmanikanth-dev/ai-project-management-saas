@@ -2,7 +2,8 @@ import { type FormEvent, useState } from "react";
 import { patch, post, put, request } from "../api/client";
 import type { Token } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
-import { ADMINS } from "../api/types";
+import { ADMINS, WRITERS } from "../api/types";
+import { LabelManager } from "../components/LabelManager";
 import { Loading, Notice } from "../components/States";
 import { useAsync } from "../hooks/useAsync";
 
@@ -58,6 +59,8 @@ export function SettingsPage() {
           </fieldset>
         )}
       </section>
+
+      <LabelManager canWrite={can(...WRITERS)} />
 
       {can(...ADMINS) && (
         <section className="card" aria-labelledby="org-h">

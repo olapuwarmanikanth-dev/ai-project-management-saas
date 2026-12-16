@@ -86,7 +86,8 @@ def test_password_reset_flow_through_the_outbox(api: Api) -> None:
     with api.db() as db:
         mail = db.scalar(select(EmailOutbox).where(EmailOutbox.to_email == "member@example.com"))
         assert mail is not None and mail.status == "held"  # email not configured
-        assert db.scalar(select(PasswordReset.token_hash)) not in mail.body  # only the hash stored
+        token_hash = db.scalar(select(PasswordReset.token_hash))
+        assert token_hash and token_hash not in mail.body  # only the hash is stored
     token = re.search(r"token=([\w-]+)", mail.body).group(1)  # type: ignore[union-attr]
     ok = api.client.post(
         "/api/v1/auth/password-reset/confirm",

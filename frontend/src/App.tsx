@@ -14,6 +14,7 @@ import { NotificationsPage } from "./pages/NotificationsPage";
 import { ProjectPage } from "./pages/ProjectPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { ResetPasswordPage } from "./pages/ResetPasswordPage";
+import { SearchPage } from "./pages/SearchPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { TaskPage } from "./pages/TaskPage";
 
@@ -49,6 +50,7 @@ export default function App() {
         <Route path="projects/:id" element={<ProjectPage />} />
         <Route path="tasks/:id" element={<TaskPage />} />
         <Route path="my-tasks" element={<MyTasksPage />} />
+        <Route path="search" element={<SearchPage />} />
         <Route path="notifications" element={<NotificationsPage />} />
         <Route path="members" element={<MembersPage />} />
         <Route path="settings" element={<SettingsPage />} />

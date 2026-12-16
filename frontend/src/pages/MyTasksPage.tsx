@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 import { qs, request } from "../api/client";
-import type { TaskPage } from "../api/types";
+import type { Project, TaskPage } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
 import { Empty, ErrorState, Loading } from "../components/States";
 import { TaskTable } from "../components/Tasks";
@@ -24,6 +24,8 @@ export function MyTasksPage() {
       ),
     [user?.id, overdue, open],
   );
+  const projects = useAsync(() => request<Project[]>("/api/v1/projects?include_archived=true"), []);
+  const names = Object.fromEntries((projects.data ?? []).map((p) => [p.id, p.name]));
   const toggle = (k: string, on: boolean) => {
     const p = new URLSearchParams(params);
     if (on) p.set(k, "1");
@@ -49,7 +51,7 @@ export function MyTasksPage() {
       ) : tasks.data.items.length === 0 ? (
         <Empty title="Nothing here">No tasks assigned to you match.</Empty>
       ) : (
-        <TaskTable tasks={tasks.data.items} showProject />
+        <TaskTable tasks={tasks.data.items} projectNames={names} />
       )}
     </div>
   );

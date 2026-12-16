@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { request } from "../api/client";
 import type { Notification, Role } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
@@ -20,6 +20,8 @@ export function Layout() {
   const { user, logout, can, switchOrganization } = useAuth();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const [q, setQ] = useState("");
   // Re-checked on every navigation; cheap (one indexed count).
   const unread = useAsync(
     () => request<{ items: Notification[]; unread: number }>("/api/v1/notifications?unread_only=true"),
@@ -42,6 +44,22 @@ export function Layout() {
           Menu
         </button>
         <span className="brand">TaskFlow</span>
+        <form
+          role="search"
+          className="global-search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (q.trim()) navigate(`/search?q=${encodeURIComponent(q.trim())}`);
+          }}
+        >
+          <input
+            type="search"
+            aria-label="Search all projects"
+            placeholder="Search tasks…"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+        </form>
         <span className="topbar-user">
           {user && user.memberships.length > 1 ? (
             <select

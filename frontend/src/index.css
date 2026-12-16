@@ -238,3 +238,6 @@ h4 { font-size: 0.9rem; margin: 0.5rem 0 0.25rem; }
   .cal-day { min-height: 0; }
 }
 .board-card > .chip { justify-self: start; }
+.global-search { flex: 1 1 200px; max-width: 360px; margin: 0 1rem; }
+.global-search input { width: 100%; }
+.cal-day .overdue a { color: var(--sev-error); font-weight: 600; }

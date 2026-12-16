@@ -99,9 +99,15 @@ test("demo workspace: dashboard, board, calendar, AI draft confirm", async ({ pa
   await page.getByRole("button", { name: "Create selected tasks" }).click();
   await expect(page.getByRole("button", { name: "Draft tasks" })).toBeHidden();
   await page.getByRole("button", { name: "List" }).click();
-  await page.getByRole("searchbox", { name: "Search" }).fill("reviewed");
+  await page.getByRole("searchbox", { name: "Search", exact: true }).fill("reviewed");
   await page.getByRole("link", { name: "Audit pricing copy (reviewed)" }).click();
   await expect(page.getByText(/created this task from a reviewed AI draft/)).toBeVisible();
+  await shot(page, "task-detail");
+
+  await page.getByLabel("Search all projects").fill("pricing");
+  await page.getByLabel("Search all projects").press("Enter");
+  await expect(page.getByRole("heading", { name: /Search results/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Fix broken pricing link" })).toBeVisible();
 
   await page.getByRole("link", { name: "Audit & jobs" }).click();
   await expect(page.getByRole("cell", { name: "ai.confirm" }).first()).toBeVisible();

@@ -1,0 +1,59 @@
+# Render Blueprint: API (Docker, free plan) and the static frontend. PostgreSQL is external
+# (for example Neon's free tier; the first migration runs CREATE EXTENSION pg_trgm).
+# NOT deployed or verified yet.
+# Free instances sleep when idle, so the in-process reminder job only runs while the API is awake;
+# for dependable reminders run "python -m app.cli reminders" from an external scheduler.
+services:
+  - type: web
+    name: taskflow-api
+    runtime: docker
+    plan: free
+    rootDir: .
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /ready
+    envVars:
+      - key: DATABASE_URL          # postgresql+psycopg://...?sslmode=require
+        sync: false
+      - key: DEMO_PASSWORD         # password for the seeded fictional demo users
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_PROVIDER           # the public demo never uses a paid key
+        value: mock
+      - key: EMAIL_ENABLED
+        value: "false"
+      - key: SEED_ON_START
+        value: "true"
+      - key: REMINDER_INTERVAL_SECONDS
+        value: "3600"
+      - key: FORWARDED_ALLOW_IPS   # Render's proxy sets X-Forwarded-For
+        value: "*"
+      - key: PUBLIC_APP_URL
+        value: https://taskflow-web.onrender.com
+      - key: CORS_ORIGINS
+        value: '["https://taskflow-web.onrender.com"]'
+
+  - type: web
+    name: taskflow-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://taskflow-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
