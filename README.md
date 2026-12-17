@@ -192,7 +192,7 @@ CI (`.github/workflows/ci.yml`) runs all three suites. It also checks:
 
 ## Limitations
 
-- **Not deployed.** There is no public demo URL yet.
+- **Free-plan demo.** https://taskflow-web-5bgn.onrender.com sleeps when idle, so the first request can take 30–60 seconds; demo credentials are not published.
 - **The AI is a mock by default.** The heuristic "mock planner" splits a brief into lines and bullets, and the mock summary is rule-based. It shows the workflow and the safety checks, not the quality of the model's output. The Anthropic adapter has not been run against the live API, so no quality claims are made for it.
 - **Attachments are metadata only** (name, type, size and an optional https link). No files are uploaded or served.
 - **Email is not sent by default.** Messages are stored in `email_outbox` with status "held". SMTP delivery exists but has not been tested against a real server.

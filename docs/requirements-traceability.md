@@ -67,12 +67,12 @@ Status values: `DONE`, `PARTIAL`, `NOT IMPLEMENTED`, `BLOCKED`. Paths are relati
 | REQ-032 | Playwright: register/login → workspace → task → assign → complete → export | e2e "register → workspace → project → assign → complete → export" | DONE |
 | REQ-033 | AI schema validation and mock-provider tests | `test_invalid_model_output_saves_nothing`, `test_breakdown_is_a_draft_until_confirmed`, `test_anthropic_adapter_over_a_fake_transport` | DONE |
 | REQ-034 | CI: format, lint, type checks, tests, build | `.github/workflows/ci.yml`: backend, frontend, e2e, docker, secrets jobs | DONE |
-| REQ-035 | Docker and deployment | `backend/Dockerfile`, `frontend/Dockerfile`, `compose.yaml`, `render.yaml`. **Not deployed yet**: no hosted URL | PARTIAL |
+| REQ-035 | Docker and deployment | `backend/Dockerfile`, `frontend/Dockerfile`, `compose.yaml`, `render.yaml`. Live: https://taskflow-web-5bgn.onrender.com (Render free plan + Neon Postgres), verified 2026-12-17: site 200, API `/ready` database ok, demo sign-in 200 | DONE |
 | REQ-036 | Demo script, screenshots (dashboard, kanban, task detail, AI draft), architecture and auth trade-offs, limitations, rollback guidance | `README.md`, `docs/design.md`, `docs/case-study.md`, `docs/screenshots/` (taken by the e2e suite) | DONE |
 
 ## Summary
 
 | Status | Count |
 |---|---|
-| DONE | 33 |
-| PARTIAL | 3 (REQ-006 no automated accessibility audit, REQ-011 live AI provider not run, REQ-035 not deployed) |
+| DONE | 34 |
+| PARTIAL | 2 (REQ-006 no automated accessibility audit, REQ-011 live AI provider not run) |

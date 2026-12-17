@@ -1,6 +1,6 @@
 # Render Blueprint: API (Docker, free plan) and the static frontend. PostgreSQL is external
 # (for example Neon's free tier; the first migration runs CREATE EXTENSION pg_trgm).
-# NOT deployed or verified yet.
+# Live at https://taskflow-web-5bgn.onrender.com (verified 2026-12-17).
 # Free instances sleep when idle, so the in-process reminder job only runs while the API is awake;
 # for dependable reminders run "python -m app.cli reminders" from an external scheduler.
 services:
