@@ -5,6 +5,8 @@
 ![TypeScript](https://img.shields.io/badge/typescript-strict-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
+**Live demo:** https://taskflow-web-5bgn.onrender.com
+
 A project and task manager for teams. Each organisation's data is isolated from every other organisation, permissions are role-based (owner, admin, member, viewer), and tasks can be viewed as a list, a kanban board or a calendar.
 
 It has one AI feature, deliberately limited:
@@ -177,7 +179,7 @@ CI (`.github/workflows/ci.yml`) runs all three suites. It also checks:
 
 ## Deploy, migrate, back up, roll back
 
-- **Deploy.** `render.yaml` describes a free-tier setup: the API as a Docker web service, the frontend as a static site, and PostgreSQL hosted elsewhere (for example Neon). **It has not been deployed yet.**
+- **Deploy.** `render.yaml` describes a free-tier setup: the API as a Docker web service, the frontend as a static site, and PostgreSQL hosted elsewhere (for example Neon). **Live demo:** https://taskflow-web-5bgn.onrender.com (Render free plan, Neon Postgres). Verified 2026-12-17: site loads, API `/ready` reports database ok, demo sign-in through the site's `/api` route works. Demo credentials are not published. Free-plan services sleep when idle; the first request after a quiet period can take 30–60 seconds.
 - **Migrations** run on container start (`alembic upgrade head`), and every migration has a downgrade. Before changing the schema, run `alembic upgrade head --sql` against a copy and review the SQL.
 - **Backup:**
   - Take `pg_dump -Fc "$DATABASE_URL" > taskflow-$(date +%F).dump` before each deploy, and daily.
