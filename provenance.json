@@ -1,0 +1,10 @@
+{
+  "project_id": "ai-project-management-saas",
+  "name": "TaskFlow: multi-tenant project management with a bounded AI assistant",
+  "creator": "Manikanth Olapuwar",
+  "official_repository": "https://github.com/olapuwarmanikanth-dev/ai-project-management-saas",
+  "version": "0.1.0",
+  "first_published": "2026-12-16",
+  "first_commit": "36f99fec06497131af4406900040259da20c356c",
+  "license": "MIT"
+}

@@ -99,6 +99,10 @@ export function Layout() {
       </nav>
       <main id="main" className="content" tabIndex={-1}>
         <Outlet key={user?.organization_id} />
+        <footer className="app-credit">
+          Created and maintained by Manikanth Olapuwar ·{" "}
+          <a href="https://github.com/olapuwarmanikanth-dev/ai-project-management-saas">Source on GitHub</a> · MIT License
+        </footer>
       </main>
     </div>
   );

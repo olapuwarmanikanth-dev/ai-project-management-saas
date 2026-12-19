@@ -79,3 +79,7 @@ Search uses `ILIKE` on title and description through bound parameters, backed by
 - **Dashboard and audit:** `GET /dashboard`, `GET /audit`.
 - **AI:** `POST /ai/task-breakdown`, `POST /ai/generations/{id}/confirm`, `POST /ai/generations/{id}/discard`, `POST /ai/summarize`.
 - **Ops:** `GET /health`, `GET /ready`, `GET /jobs` (reminder job status); OpenAPI at `/docs`.
+
+---
+
+Created and maintained by Manikanth Olapuwar. Official repository: https://github.com/olapuwarmanikanth-dev/ai-project-management-saas. See [NOTICE](../NOTICE).

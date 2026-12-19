@@ -24,6 +24,9 @@ class Settings(BaseSettings):
     jwt_expire_minutes: int = Field(default=30, ge=1, le=24 * 60)
     cors_origins: list[str] = ["http://localhost:5173"]
     auth_rate_limit_per_minute: int = Field(default=10, ge=1, le=1000)
+    # Proxies in front of the API that append to X-Forwarded-For (see app/core/client_ip.py).
+    # 0 ignores the header. Set it only to the number of proxies the deployment really has.
+    trusted_proxy_hops: int = Field(default=0, ge=0, le=5)
     api_rate_limit_per_minute: int = Field(default=600, ge=1)
     invitation_ttl_hours: int = Field(default=72, ge=1)
     password_reset_ttl_minutes: int = Field(default=30, ge=5)

@@ -197,8 +197,24 @@ CI (`.github/workflows/ci.yml`) runs all three suites. It also checks:
 - **Attachments are metadata only** (name, type, size and an optional https link). No files are uploaded or served.
 - **Email is not sent by default.** Messages are stored in `email_outbox` with status "held". SMTP delivery exists but has not been tested against a real server.
 - **The rate limiter and the reminder scheduler run in-process,** which is correct for a single API instance only. With several instances, use a shared limiter and an external scheduler.
+- **Rate limits are keyed on the client address taken from the right of `X-Forwarded-For`** (`TRUSTED_PROXY_HOPS`, default `0` = ignore the header; `backend/app/core/client_ip.py`), because entries further left are chosen by the client. On Render, `render.yaml` sets `2`. That value is **not verified**: Render does not document how many proxies append to the header, so it is a fail-safe lower bound to confirm with a header check after deploy.
 - **The board is not ordered by drag and drop within a column.** Dragging changes a task's status; ordering uses the `position` field, which the API accepts but the UI does not edit.
 - **No real-time updates.** Other users' changes appear after reloading or navigating.
+
+## Troubleshooting
+
+- `pip install` refuses the package: the backend needs Python 3.12 exactly (`requires-python = ">=3.12,<3.13"`).
+- `connection refused` from the API or tests: check that PostgreSQL 16 is running and that `DATABASE_URL` (and `TEST_DATABASE_URL` for tests) point to it. The Docker option starts its own database.
+- `Set DEMO_PASSWORD (10+ characters) to seed demo accounts.`: set `DEMO_PASSWORD` before `taskflow seed`.
+- `JWT_SECRET must be a random value of at least 32 characters`: with `APP_ENV=production` the API refuses a short or default secret. Generate one with `python -c "import secrets; print(secrets.token_hex(32))"`.
+- Password-reset and reminder emails do not arrive locally: with `EMAIL_ENABLED=false` they are held; print them with `taskflow outbox`.
+- The UI loads but every request fails: the Vite dev server proxies `/api` to `http://localhost:8000`. Start the API first, or set `API_PORT` if it runs on another port.
+
+## Creator
+
+Created and maintained by **Manikanth Olapuwar**: [LinkedIn](https://www.linkedin.com/in/manikanth-olapuwar-6aa813324)
+
+Official repository: https://github.com/olapuwarmanikanth-dev/ai-project-management-saas. © 2026 Manikanth Olapuwar. See the [license](LICENSE) for permitted use and redistribution, and [NOTICE](NOTICE) and [PROVENANCE.md](PROVENANCE.md) for attribution and how to check a copy's origin.
 
 ## License
 

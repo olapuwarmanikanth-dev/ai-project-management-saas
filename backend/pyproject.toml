@@ -1,6 +1,7 @@
 [project]
 name = "taskflow"
 version = "0.1.0"
+authors = [{ name = "Manikanth Olapuwar" }]
 description = "Multi-tenant project and task management SaaS with a bounded AI task planner (portfolio project)"
 requires-python = ">=3.12,<3.13"
 license = { text = "MIT" }
