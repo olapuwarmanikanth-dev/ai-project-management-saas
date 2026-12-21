@@ -31,6 +31,8 @@ The Playwright suite (`frontend/e2e/taskflow.spec.ts`) takes these screenshots a
 
 **Watch the full video in your language:** [English](https://olapuwarmanikanth-dev.github.io/project-guide/?p=taskflow&lang=en) · [తెలుగు](https://olapuwarmanikanth-dev.github.io/project-guide/?p=taskflow&lang=te) · [हिन्दी](https://olapuwarmanikanth-dev.github.io/project-guide/?p=taskflow&lang=hi) · [தமிழ்](https://olapuwarmanikanth-dev.github.io/project-guide/?p=taskflow&lang=ta) · [ಕನ್ನಡ](https://olapuwarmanikanth-dev.github.io/project-guide/?p=taskflow&lang=kn)
 
+**No coding? Customize TaskFlow in your browser:** [open the chat customizer](https://olapuwarmanikanth-dev.github.io/project-guide/customize/). Describe what you need (name, colours, role names, stages, extra fields) and download your own copy as a ZIP. It is built inside your browser; nothing is uploaded.
+
 The video covers what the project is, how it works, its features, how to try it, a step-by-step tour, how to fit it to your requirements, and how to get your own copy. You can switch the language at any time in the player. The preview above is in English and runs faster than the full video.
 
 ## What it does
