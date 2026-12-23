@@ -5,6 +5,8 @@
 ![TypeScript](https://img.shields.io/badge/typescript-strict-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
+> 📘 **[Project guide](docs/PROJECT_GUIDE.md)**: what it does, how it works, every feature, and how to make your own copy for your requirements, on one page.
+
 **Live demo:** https://taskflow-web-5bgn.onrender.com
 
 A project and task manager for teams. Each organisation's data is isolated from every other organisation, permissions are role-based (owner, admin, member, viewer), and tasks can be viewed as a list, a kanban board or a calendar.
